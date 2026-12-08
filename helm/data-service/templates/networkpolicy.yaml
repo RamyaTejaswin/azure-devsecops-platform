@@ -17,6 +17,6 @@ spec:
               kubernetes.io/metadata.name: {{ .Release.Namespace }}
       ports:
         - protocol: TCP
-          port: 8000
+          port: {{ .Values.service.targetPort }}
   egress:
     - {}
