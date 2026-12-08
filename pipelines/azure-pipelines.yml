@@ -60,14 +60,14 @@ stages:
     steps:
     - script: |
         curl -sSLo sonar-scanner.zip \
-          https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
-        unzip -q sonar-scanner.zip
-        export PATH="$PWD/sonar-scanner-5.0.1.3006-linux/bin:$PATH"
+          https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.5.0.16571-linux-x64.zip
+        unzip -oq sonar-scanner.zip
+        export PATH="$PWD/sonar-scanner-8.5.0.16571-linux-x64/bin:$PATH"
         sonar-scanner \
           -Dsonar.projectKey=$(SONAR_PROJECT_KEY) \
           -Dsonar.sources=. \
           -Dsonar.host.url=$(SONAR_HOST_URL) \
-          -Dsonar.login=$(SONAR_TOKEN)
+          -Dsonar.token=$(SONAR_TOKEN)
       displayName: 'Run SonarQube Scanner'
 
 - stage: SecurityScan
