@@ -1,4 +1,4 @@
-replicaCount: 2
+replicaCount: 1
 
 image:
   repository: acrramyadev4082.azurecr.io/auth-service
@@ -20,7 +20,7 @@ resources:
 
 autoscaling:
   enabled: true
-  minReplicas: 2
+  minReplicas: 1
   maxReplicas: 4
   targetCPUUtilizationPercentage: 70
 
@@ -41,3 +41,12 @@ readinessProbe:
 env:
   - name: APP_ENV
     value: "dev"
+serviceAccount:
+  create: true
+  name: ""
+
+ingress:
+  enabled: false
+
+httpRoute:
+  enabled: false

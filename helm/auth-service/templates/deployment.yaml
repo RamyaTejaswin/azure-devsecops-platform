@@ -5,7 +5,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app: {{ .Release.Name }}
-    environment: {{ .Values.env | first | .value }}
+    environment: {{ (index .Values.env 0).value }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:

@@ -125,6 +125,7 @@ stages:
               scriptType: 'bash'
               scriptLocation: 'inlineScript'
               inlineScript: |
+                set -e
                 az aks get-credentials \
                   --resource-group $(AKS_RESOURCE_GROUP) \
                   --name $(AKS_CLUSTER) \
@@ -164,6 +165,7 @@ stages:
               scriptType: 'bash'
               scriptLocation: 'inlineScript'
               inlineScript: |
+                set -e
                 az aks get-credentials \
                   --resource-group $(AKS_RESOURCE_GROUP) \
                   --name $(AKS_CLUSTER) \
