@@ -50,3 +50,10 @@ ingress:
 
 httpRoute:
   enabled: false
+
+keyVault:
+  enabled: true
+  name: kv-ramya-dev-4082
+  tenantId: b1519989-2f70-4cb3-bed8-23bbe0ca3812
+  identityClientId: 7c0fac09-df38-4313-bf7e-1618d818ca5a
+  secretName: auth-signing-key
