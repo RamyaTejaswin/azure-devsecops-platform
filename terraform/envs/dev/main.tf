@@ -10,8 +10,8 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "rg-terraform-state"
-    storage_account_name = "ramyadevopstfstate"
+    resource_group_name  = "rg-tfstate"
+    storage_account_name = "tfstate40828944"
     container_name       = "tfstate"
     key                  = "dev.terraform.tfstate"
   }

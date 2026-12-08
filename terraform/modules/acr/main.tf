@@ -1,6 +1,6 @@
 
 resource "azurerm_container_registry" "main" {
-  name                = "acrdevops${var.environment}001"
+  name                = "acrramya${var.environment}4082"
   resource_group_name = var.resource_group_name
   location            = var.location
   sku                 = "Basic"

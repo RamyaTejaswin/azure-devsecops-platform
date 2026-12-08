@@ -8,7 +8,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   default_node_pool {
     name           = "system"
     node_count     = 1
-    vm_size        = "Standard_B2s"
+    vm_size        = "Standard_D2als_v7"
     vnet_subnet_id = var.subnet_id
   }
 
@@ -21,6 +21,8 @@ resource "azurerm_kubernetes_cluster" "main" {
   }
 
   network_profile {
+    service_cidr   = "10.100.0.0/16"
+    dns_service_ip = "10.100.0.10"
     network_plugin = "azure"
     network_policy = "azure"
   }
