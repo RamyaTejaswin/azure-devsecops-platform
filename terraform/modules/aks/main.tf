@@ -11,6 +11,9 @@ resource "azurerm_kubernetes_cluster" "main" {
     node_count     = 1
     vm_size        = "Standard_D2als_v7"
     vnet_subnet_id = var.subnet_id
+    upgrade_settings {
+      max_surge = "10%"
+    }
   }
 
   identity {

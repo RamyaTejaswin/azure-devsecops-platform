@@ -48,6 +48,7 @@ module "acr" {
 
 module "keyvault" {
   source              = "../../modules/keyvault"
+  csi_object_id       = module.aks.kv_csi_object_id
   resource_group_name = azurerm_resource_group.main.name
   location            = var.location
   environment         = "dev"

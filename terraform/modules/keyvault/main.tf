@@ -1,4 +1,3 @@
-
 data "azurerm_client_config" "current" {}
 
 resource "azurerm_key_vault" "main" {
@@ -8,11 +7,18 @@ resource "azurerm_key_vault" "main" {
   tenant_id           = data.azurerm_client_config.current.tenant_id
   sku_name            = "standard"
 
+  # Your login (Terraform / CLI): manage secrets, including recovering deleted ones
   access_policy {
-    tenant_id = data.azurerm_client_config.current.tenant_id
-    object_id = data.azurerm_client_config.current.object_id
+    tenant_id          = data.azurerm_client_config.current.tenant_id
+    object_id          = data.azurerm_client_config.current.object_id
+    secret_permissions = ["Get", "List", "Set", "Delete", "Recover"]
+  }
 
-    secret_permissions = ["Get", "List", "Set", "Delete"]
+  # AKS Key Vault CSI driver identity: read-only
+  access_policy {
+    tenant_id          = data.azurerm_client_config.current.tenant_id
+    object_id          = var.csi_object_id
+    secret_permissions = ["Get"]
   }
 
   tags = { environment = var.environment }
