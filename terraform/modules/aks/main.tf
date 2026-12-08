@@ -4,6 +4,7 @@ resource "azurerm_kubernetes_cluster" "main" {
   location            = var.location
   resource_group_name = var.resource_group_name
   dns_prefix          = "aks-devops-${var.environment}"
+  oidc_issuer_enabled = true
 
   default_node_pool {
     name           = "system"
@@ -20,6 +21,9 @@ resource "azurerm_kubernetes_cluster" "main" {
     log_analytics_workspace_id = var.log_analytics_id
   }
 
+  key_vault_secrets_provider {
+    secret_rotation_enabled = true
+  }
   network_profile {
     service_cidr   = "10.100.0.0/16"
     dns_service_ip = "10.100.0.10"

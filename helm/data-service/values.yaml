@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  repository: acrdevopsdev001.azurecr.io/data-service
+  repository: acrramyadev4082.azurecr.io/data-service
   pullPolicy: Always
   tag: "latest"
 
