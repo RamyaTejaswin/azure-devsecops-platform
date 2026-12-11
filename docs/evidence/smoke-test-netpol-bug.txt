@@ -1,0 +1,13 @@
+Smoke test output, copied from terminal on 2026-12-08.
+
+BEFORE fix: network policies allowed only port 8000, but auth-service listens on 8001 and data-service on 8002.
+SMOKE PASS api-gateway
+curl: (28) Connection timed out after 5002 milliseconds
+SMOKE FAIL auth-service
+curl: (28) Connection timed out after 5002 milliseconds
+SMOKE FAIL data-service
+
+AFTER fix: network policies use each service's real port (.Values.service.targetPort).
+SMOKE PASS api-gateway
+SMOKE PASS auth-service
+SMOKE PASS data-service
