@@ -4,3 +4,4 @@ variable "location" {
   type        = string
   default     = "eastus"
 }
+variable "alert_email" { type = string }

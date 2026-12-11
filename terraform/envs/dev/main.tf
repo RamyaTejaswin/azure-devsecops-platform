@@ -56,6 +56,7 @@ module "keyvault" {
 
 module "monitoring" {
   source              = "../../modules/monitoring"
+  alert_email         = var.alert_email
   resource_group_name = azurerm_resource_group.main.name
   location            = var.location
   environment         = "dev"
