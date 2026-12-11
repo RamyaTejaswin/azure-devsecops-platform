@@ -1,0 +1,2 @@
+auth-signing-key
+32

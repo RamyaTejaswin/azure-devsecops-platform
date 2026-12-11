@@ -1,0 +1,27 @@
+NAME                                READY   STATUS      RESTARTS   AGE
+pod/api-gateway-645b4c6556-msgm8    1/1     Running     0          28m
+pod/auth-service-784d57df7f-jpnpg   1/1     Running     0          28m
+pod/data-service-948767c5f-9mbgh    1/1     Running     0          28m
+pod/smoke-test-29949882-p455z       0/1     Error       0          19m
+pod/smoke-test-29949900-8lmwj       0/1     Completed   0          62s
+pod/smoke-test-29949901-jmv9k       0/1     Completed   0          2s
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+service/api-gateway    ClusterIP   10.100.65.99     <none>        80/TCP    3d2h
+service/auth-service   ClusterIP   10.100.98.232    <none>        80/TCP    3d2h
+service/data-service   ClusterIP   10.100.152.110   <none>        80/TCP    3d2h
+
+NAME                                                   REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-gateway-hpa    Deployment/api-gateway    cpu: 2%/70%   1         5         1          3d2h
+horizontalpodautoscaler.autoscaling/auth-service-hpa   Deployment/auth-service   cpu: 2%/70%   1         4         1          3d2h
+horizontalpodautoscaler.autoscaling/data-service-hpa   Deployment/data-service   cpu: 4%/70%   1         4         1          3d2h
+
+NAME                                                  POD-SELECTOR       AGE
+networkpolicy.networking.k8s.io/api-gateway-netpol    app=api-gateway    3d2h
+networkpolicy.networking.k8s.io/auth-service-netpol   app=auth-service   3d2h
+networkpolicy.networking.k8s.io/data-service-netpol   app=data-service   3d2h
+
+NAME                                                             AGE
+secretproviderclass.secrets-store.csi.x-k8s.io/auth-service-kv   2d22h
+NAME         SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE     CONTAINERS   IMAGES                   SELECTOR
+smoke-test   * * * * *   <none>     False     0        6s              2d21h   smoke-test   curlimages/curl:8.11.1   <none>
