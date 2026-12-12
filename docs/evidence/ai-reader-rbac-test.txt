@@ -1,0 +1,10 @@
+AI tools' Kubernetes identity: system:serviceaccount:ai-tools:ai-sre-reader (2026-12-12)
+can-i get pods: yes
+can-i get pods/log: yes
+can-i get events: yes
+can-i get networkpolicies: yes
+can-i get secrets: no
+can-i create pods: no
+can-i create pods/exec: no
+can-i delete deployments: no
+can-i patch services: no

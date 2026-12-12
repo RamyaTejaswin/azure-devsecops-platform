@@ -1,0 +1,59 @@
+# Read-only identity for AI SRE tools (HolmesGPT, K8sGPT, baseline agent).
+# Can read pods, logs, events, deployments, services, network policies, HPAs...
+# Can NOT read Secrets, exec into pods, or change anything.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-tools
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ai-sre-reader
+  namespace: ai-tools
+---
+# Built-in "view" role: read-only on namespaced resources, excludes Secrets and exec
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ai-sre-reader-view
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+  - kind: ServiceAccount
+    name: ai-sre-reader
+    namespace: ai-tools
+---
+# Extra read-only access that "view" does not cover
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ai-sre-reader-extra
+rules:
+  - apiGroups: [""]
+    resources: ["nodes", "namespaces", "persistentvolumes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+  - apiGroups: ["secrets-store.csi.x-k8s.io"]
+    resources: ["secretproviderclasses", "secretproviderclasspodstatuses"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ai-sre-reader-extra
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ai-sre-reader-extra
+subjects:
+  - kind: ServiceAccount
+    name: ai-sre-reader
+    namespace: ai-tools
