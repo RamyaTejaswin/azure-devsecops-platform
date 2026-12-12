@@ -14,3 +14,9 @@ alert-smoke-test-failed-dev
 
 Write test (az group create), expected to fail:
 AuthorizationFailed) The client 'cfd6c363-7d9f-4707-9e5a-29fcf458102c' with object id '86f83623-0bcf-4e7e-90d5-67e65b16e603' does not have authorization to perform action 'Microsoft.Resources/subscriptions/resourcegroups/write
+
+Key Vault test: AI identity may list secret NAMES, but not read values
+secret list:
+auth-signing-key
+secret show (expected to fail):
+Forbidden

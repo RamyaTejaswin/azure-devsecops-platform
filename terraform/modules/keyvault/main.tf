@@ -21,5 +21,12 @@ resource "azurerm_key_vault" "main" {
     secret_permissions = ["Get"]
   }
 
+  # AI SRE tools (Reader identity): may list secret NAMES only, never values
+  access_policy {
+    tenant_id          = data.azurerm_client_config.current.tenant_id
+    object_id          = var.ai_reader_object_id
+    secret_permissions = ["List"]
+  }
+
   tags = { environment = var.environment }
 }
