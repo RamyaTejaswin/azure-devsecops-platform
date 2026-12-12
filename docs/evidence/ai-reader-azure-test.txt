@@ -1,0 +1,16 @@
+AI tools' Azure identity: sp-ai-sre-reader, role Reader on rg-devops-dev (2026-12-12)
+Read test (az resource list):
+nsg-aks-dev
+kv-ramya-dev-4082
+law-devops-dev
+vnet-devops-dev
+acrramyadev4082
+aks-devops-dev
+appi-devops-dev
+ContainerInsights(law-devops-dev)
+Application Insights Smart Detection
+ag-devops-dev-oncall
+alert-smoke-test-failed-dev
+
+Write test (az group create), expected to fail:
+AuthorizationFailed) The client 'cfd6c363-7d9f-4707-9e5a-29fcf458102c' with object id '86f83623-0bcf-4e7e-90d5-67e65b16e603' does not have authorization to perform action 'Microsoft.Resources/subscriptions/resourcegroups/write
