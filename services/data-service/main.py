@@ -7,4 +7,4 @@ def health():
 
 @app.get("/data")
 def data():
-    return {"records": [{"id": 1, "name": "Sample"}, {"id": 2, "name": "Data"}]}x
+    return {"records": [{"id": 1, "name": "Sample"}, {"id": 2, "name": "Data"}]}
