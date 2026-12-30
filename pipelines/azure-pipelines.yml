@@ -10,6 +10,16 @@ variables:
 
 stages:
 
+- stage: Validate
+  displayName: 'Validate Code & Charts'
+  jobs:
+  - job: Validate
+    pool:
+      name: Default
+    steps:
+    - script: ./scripts/validate.sh
+      displayName: 'Python syntax and Helm lint'
+
 - stage: Build
   displayName: 'Build & Push Images'
   jobs:
