@@ -102,14 +102,18 @@ stages:
         scriptLocation: 'inlineScript'
         inlineScript: |
           az acr login --name $(ACR_NAME)
+          export PATH="$HOME/bin:$PATH"
+          FAIL=0
           for SERVICE in api-gateway auth-service data-service; do
             echo "======= Scanning $SERVICE ======="
-            export PATH="$HOME/bin:$PATH"
-              trivy image \
+            trivy image \
               --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              --exit-code 1 \
               --no-progress \
-              $(ACR_NAME).azurecr.io/$SERVICE:$(IMAGE_TAG) || true
+              $(ACR_NAME).azurecr.io/$SERVICE:$(IMAGE_TAG) || FAIL=1
           done
+          exit $FAIL
 
 - stage: DeployStaging
   displayName: 'Deploy to Staging'
